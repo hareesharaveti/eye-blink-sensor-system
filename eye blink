@@ -1,0 +1,31 @@
+int eyeBlinkSensor = 2;   // Eye Blink Sensor Output Pin
+int led = 13;             // LED Pin
+int buzzer = 12;          // Buzzer Pin (Optional)
+
+void setup()
+{
+  pinMode(eyeBlinkSensor, INPUT);
+  pinMode(led, OUTPUT);
+  pinMode(buzzer, OUTPUT);
+  Serial.begin(9600);
+}
+
+void loop()
+{
+  int blinkState = digitalRead(eyeBlinkSensor);
+
+  if(blinkState == LOW)
+  {
+    digitalWrite(led, HIGH);
+    digitalWrite(buzzer, HIGH);
+    Serial.println("Eye Blink Detected");
+  }
+  else
+  {
+    digitalWrite(led, LOW);
+    digitalWrite(buzzer, LOW);
+    Serial.println("No Blink");
+  }
+
+  delay(200);
+}
